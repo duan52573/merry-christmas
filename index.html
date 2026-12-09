@@ -2,340 +2,239 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071b17">
-<title>Merry Christmas - Giáng Sinh An Lành</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas - Duẩn</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
-:root {
-    --gold: #f4d58a;
-    --cream: #fff8e9;
-    --muted: #c8d5cc;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-* {
-    box-sizing: border-box;
-}
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            background:
+                radial-gradient(circle at top, #176b50, transparent 50%),
+                linear-gradient(135deg, #061d18, #092e25, #031510);
+            color: white;
+        }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    color: var(--cream);
-    font-family: 'Be Vietnam Pro', sans-serif;
-    background: radial-gradient(
-        ellipse at 50% 10%,
-        #1a5541 0,
-        #0b3027 42%,
-        #061713 100%
-    );
-    overflow-x: hidden;
-}
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 12px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 10;
+        }
 
-/* Ánh sao */
-.stars, .snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
 
-.stars {
-    background-image:
-        radial-gradient(2px 2px at 12% 18%, #fff8d9 50%, transparent 60%),
-        radial-gradient(1px 1px at 82% 14%, #fff 50%, transparent 60%),
-        radial-gradient(2px 2px at 72% 68%, #f4d58a 50%, transparent 60%),
-        radial-gradient(1px 1px at 24% 76%, #fff 50%, transparent 60%);
-    opacity: .65;
-}
+        .container {
+            width: 90%;
+            max-width: 650px;
+            padding: 45px 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 120, 0.5);
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            z-index: 2;
+        }
 
-/* Tuyết rơi */
-.snowflake {
-    position: absolute;
-    top: -12px;
-    color: white;
-    opacity: .8;
-    animation: fall linear infinite;
-    text-shadow: 0 0 8px white;
-}
+        .tree {
+            font-size: 65px;
+            margin-bottom: 15px;
+            animation: glow 2s infinite alternate;
+        }
 
-@keyframes fall {
-    to {
-        transform: translateY(110vh) translateX(35px) rotate(360deg);
-    }
-}
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px gold);
+            }
+            to {
+                filter: drop-shadow(0 0 20px gold);
+            }
+        }
 
-/* Khung chính */
-.page {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 38px 18px;
-}
+        h1 {
+            font-size: 38px;
+            color: #ffdc82;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 215, 100, 0.5);
+        }
 
-.card {
-    width: min(760px, 100%);
-    text-align: center;
-    padding: clamp(28px, 6vw, 58px) clamp(20px, 6vw, 62px);
-    border: 1px solid rgba(244, 213, 138, .35);
-    border-radius: 28px;
-    background: linear-gradient(
-        145deg,
-        rgba(255,255,255,.09),
-        rgba(255,255,255,.035)
-    );
-    box-shadow: 0 24px 80px rgba(0,0,0,.28);
-    backdrop-filter: blur(12px);
-}
+        .subtitle {
+            font-size: 16px;
+            color: #e8e8e8;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
 
-.eyebrow {
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    font-size: 11px;
-    color: var(--gold);
-    font-weight: 600;
-}
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffe29a, #d5a83f);
+            color: #173d2e;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 205, 90, 0.3);
+        }
 
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(42px, 8vw, 76px);
-    line-height: 1.05;
-    margin: 18px 0 12px;
-    color: #fff4d7;
-    text-shadow: 0 4px 28px rgba(244,213,138,.16);
-}
+        button:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 8px 25px rgba(255, 205, 90, 0.5);
+        }
 
-.subtitle {
-    color: var(--muted);
-    font-size: clamp(14px, 2.5vw, 17px);
-    line-height: 1.8;
-    margin: 0 auto;
-    max-width: 520px;
-}
+        #wish {
+            display: none;
+            margin-top: 30px;
+            animation: appear 1s ease;
+        }
 
-/* Cây thông */
-.tree {
-    font-size: clamp(72px, 13vw, 112px);
-    line-height: 1.1;
-    margin: 22px 0 18px;
-    filter: drop-shadow(0 8px 18px rgba(0,0,0,.3));
-    animation: sway 3s ease-in-out infinite;
-}
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-@keyframes sway {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-}
+        .wish-title {
+            font-size: 27px;
+            color: #ffdc82;
+            margin-bottom: 18px;
+        }
 
-/* Nút mở lời chúc */
-.open-btn {
-    margin-top: 24px;
-    border: 1px solid #ffe7ad;
-    border-radius: 999px;
-    padding: 15px 28px;
-    background: linear-gradient(135deg, #f7dfa1, #d9ad58);
-    color: #173126;
-    font: 700 14px 'Be Vietnam Pro', sans-serif;
-    cursor: pointer;
-    box-shadow: 0 8px 26px rgba(217,173,88,.22);
-    transition: transform .2s, box-shadow .2s;
-}
+        .wish-content {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #f5f5f5;
+        }
 
-.open-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(217,173,88,.35);
-}
+        .signature {
+            margin-top: 25px;
+            color: #ffdc82;
+            font-size: 23px;
+            font-family: 'Great Vibes', cursive;
+            line-height: 1.7;
+        }
 
-.hint {
-    margin-top: 14px;
-    color: #a9c0b2;
-    font-size: 12px;
-}
+        .sender {
+            display: block;
+            margin-top: 5px;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 600;
+        }
 
-/* Lời chúc: mặc định ẩn */
-.wish {
-    display: none;
-    margin: 28px auto 0;
-    max-width: 570px;
-    padding: 25px 22px;
-    border-top: 1px solid rgba(244,213,138,.35);
-    animation: reveal .8s ease both;
-}
+        @media (max-width: 500px) {
+            .container {
+                padding: 35px 20px;
+            }
 
-/* Chỉ hiện khi nhấn nút */
-.wish.show {
-    display: block;
-}
+            h1 {
+                font-size: 29px;
+            }
 
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+            .wish-title {
+                font-size: 23px;
+            }
 
-.wish h2 {
-    font: 600 clamp(25px, 5vw, 36px) 'Playfair Display', serif;
-    color: var(--gold);
-    margin: 0 0 15px;
-}
-
-.wish p {
-    font-size: 15px;
-    line-height: 2;
-    color: #f5f1e6;
-    margin: 10px 0;
-}
-
-.signature {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    color: var(--gold);
-    font-size: 19px;
-    margin-top: 18px;
-}
-
-.footer {
-    margin-top: 30px;
-    color: #91aa9c;
-    font-size: 11px;
-    letter-spacing: .12em;
-}
-
-.hidden {
-    display: none !important;
-}
-
-@media(max-width: 480px) {
-    .card {
-        border-radius: 22px;
-    }
-
-    .wish {
-        padding: 22px 4px;
-    }
-
-    .wish p {
-        font-size: 14px;
-    }
-}
-</style>
+            .wish-content {
+                font-size: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
-<div class="snow" id="snow"></div>
+    <div class="container">
+        <div class="tree">🎄</div>
 
-<main class="page">
-<section class="card">
+        <h1>Merry Christmas!</h1>
 
-    <div class="eyebrow">
-        A little Christmas surprise
-    </div>
-
-    <h1>
-        Merry<br>Christmas
-    </h1>
-
-    <p class="subtitle">
-        Có một điều nhỏ xinh đang chờ bạn.<br>
-        Hãy nhấn nút bên dưới để mở món quà Giáng Sinh nhé!
-    </p>
-
-    <div class="tree">🎄</div>
-
-    <button class="open-btn" id="openBtn" type="button">
-        ✦ MỞ LỜI CHÚC ✦
-    </button>
-
-    <div class="hint" id="hint">
-        Một món quà nhỏ dành riêng cho bạn
-    </div>
-
-    <!-- Nội dung lời chúc ban đầu được ẩn -->
-    <section class="wish" id="wish" aria-live="polite">
-
-        <h2>Giáng Sinh An Lành! ✨</h2>
-
-        <p>
-            Chúc bạn có một mùa Giáng Sinh thật ấm áp,
-            bình an và ngập tràn niềm vui.
+        <p class="subtitle">
+            Giáng Sinh an lành đã đến...<br>
+            Có một lời chúc đặc biệt dành cho bạn.
         </p>
 
-        <p>
-            Mong rằng những điều tốt đẹp sẽ đến,
-            những dự định còn dang dở sẽ dần thành hiện thực,
-            và mỗi ngày mới đều có một lý do để bạn mỉm cười.
-        </p>
+        <button onclick="openWish()">
+            ✨ MỞ LỜI CHÚC ✨
+        </button>
 
-        <p>
-            Chúc bạn luôn mạnh khỏe, may mắn, được yêu thương
-            và có thật nhiều khoảnh khắc đáng nhớ bên những
-            người thân yêu.
-        </p>
+        <div id="wish">
+            <h2 class="wish-title">🎅 Chúc Mừng Giáng Sinh 🎅</h2>
 
-        <<div class="signature">
-    Merry Christmas &amp; Happy New Year ❤️
-    <br>
-    <span style="font-size:17px; font-style:normal;">
-        Người gửi: Duẩn
-    </span>
-</div>
+            <p class="wish-content">
+                Chúc bạn có một mùa Giáng Sinh thật ấm áp,
+                an lành và hạnh phúc bên những người thân yêu.
+                <br><br>
+                Mong rằng mọi điều tốt đẹp sẽ đến với bạn,
+                luôn vui vẻ, mạnh khỏe và đạt được những
+                điều mình mong muốn.
+                <br><br>
+                Cảm ơn vì đã xuất hiện trong cuộc sống này.
+                Chúc bạn một mùa Noel tràn ngập niềm vui! ❤️
+            </p>
 
-    </section>
-
-    <div class="footer">
-        MADE WITH ♥ FOR THE HOLIDAY SEASON
+            <div class="signature">
+                Merry Christmas &amp; Happy New Year ❤️
+                <span class="sender">Người gửi: Duẩn</span>
+            </div>
+        </div>
     </div>
 
-</section>
-</main>
+    <script>
+        function openWish() {
+            document.getElementById("wish").style.display = "block";
+            document.querySelector("button").style.display = "none";
+        }
 
-<script>
+        // Tạo hiệu ứng tuyết rơi
+        function createSnow() {
+            const snow = document.createElement("div");
+            snow.className = "snow";
+            snow.innerHTML = "❄";
 
-// Tạo tuyết rơi
-const snow = document.getElementById('snow');
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.opacity = Math.random();
+            snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+            snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
 
-for (let i = 0; i < 42; i++) {
-    const f = document.createElement('span');
+            document.body.appendChild(snow);
 
-    f.className = 'snowflake';
-    f.textContent = Math.random() > .5 ? '❄' : '✦';
-    f.style.left = Math.random() * 100 + '%';
-    f.style.fontSize = (8 + Math.random() * 12) + 'px';
-    f.style.animationDuration = (7 + Math.random() * 11) + 's';
-    f.style.animationDelay = (-Math.random() * 15) + 's';
+            setTimeout(() => {
+                snow.remove();
+            }, 10000);
+        }
 
-    snow.appendChild(f);
-}
-
-// Khi nhấn nút mới hiện lời chúc
-document.getElementById('openBtn').addEventListener('click', () => {
-
-    document.getElementById('wish').classList.add('show');
-
-    document.getElementById('hint').classList.add('hidden');
-
-    document.getElementById('openBtn').classList.add('hidden');
-
-    document.getElementById('wish').scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest'
-    });
-
-});
-
-</script>
+        setInterval(createSnow, 180);
+    </script>
 
 </body>
 </html>
